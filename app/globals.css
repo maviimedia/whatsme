@@ -1,26 +1,63 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand: #25D366;
+  --brand-dark: #128c7e;
+  --brand-tint: #dcf8c6;
+  --brand-hover: #1ebe5b;
+  --wa: #25d366;
+  --wa-dark: #128c7e;
+  --wa-deep: #075e54;
+  --bg: #f7f5f3;
+  --chat-bg: #ece5dd;
+  --panel: #f0f2f5;
+  --ink: #101418;
+  --ink-rgb: 16, 20, 24;
+  --sub: #3d4a52;
+  --line: #dde3e6;
+  --bubble: #dcf8c6;
+  --tick: #53bdeb;
+  --danger: #b3261e;
+  --herobg: #e8f7e0;
+  --footbg: #111b21;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-brand: var(--brand);
+  --color-branddark: var(--brand-dark);
+  --color-brandtint: var(--brand-tint);
+  --color-brandhover: var(--brand-hover);
+  --color-wa: var(--wa);
+  --color-wadark: var(--wa-dark);
+  --color-wadeep: var(--wa-deep);
+  --color-wabg: var(--bg);
+  --color-wachtabg: var(--chat-bg);
+  --color-wachaturl: var(--chat-bg);
+  --color-wapanel: var(--panel);
+  --color-waink: var(--ink);
+  --color-wasub: var(--sub);
+  --color-waline: var(--line);
+  --color-wabubble: var(--bubble);
+  --color-watick: var(--tick);
+  --color-danger: var(--danger);
+  --color-herobg: var(--herobg);
+  --color-footbg: var(--footbg);
+  --font-manrope: var(--font-manrope);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+@keyframes editorIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-editor-in {
+  animation: editorIn 0.22s ease-out;
+}
+
+.scroll-stable {
+  scrollbar-gutter: stable;
 }
