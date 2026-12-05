@@ -1,7 +1,7 @@
 export default {
   providers: [
     {
-      domain: "https://premium-mouse-7719.clerk.accounts.dev",
+      domain: "https://clerk.whatsme.site",
       applicationID: "convex",
     },
   ],
