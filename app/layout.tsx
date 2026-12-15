@@ -11,10 +11,35 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "WhatsMe",
+  metadataBase: new URL("https://whatsme.site"),
+  title: "WhatsMe — WhatsApp Template Messages, Ready to Send in One Click",
   description:
-    "WhatsApp message templates with files and formatting, ready to share in one click.",
-    icons: { icon: "/assets/logo.svg" },
+    "Create reusable WhatsApp message templates with files, formatting and emojis, and share them to WhatsApp in one click. Free during beta — no card required.",
+  keywords: [
+    "WhatsApp templates",
+    "WhatsApp message templates",
+    "template messages",
+    "share to WhatsApp",
+    "WhatsApp business messages",
+  ],
+  openGraph: {
+    type: "website",
+    siteName: "WhatsMe",
+    title: "WhatsMe — WhatsApp Template Messages, Ready to Send in One Click",
+    description:
+      "Create reusable WhatsApp message templates with files, formatting and emojis, and share them to WhatsApp in one click. Free during beta.",
+    url: "https://whatsme.site",
+    images: [{ url: "/assets/home-hero.png", alt: "WhatsMe app preview" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "WhatsMe — WhatsApp Template Messages, Ready to Send in One Click",
+    description:
+      "Create reusable WhatsApp message templates with files, formatting and emojis, and share them to WhatsApp in one click. Free during beta.",
+    images: ["/assets/home-hero.png"],
+  },
+  robots: { index: true, follow: true },
+  icons: { icon: "/assets/logo.svg" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -1,7 +1,12 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-export const metadata = { title: "Terms of Service — WhatsMe" };
+export const metadata = {
+  title: "Terms of Service — WhatsMe",
+  description:
+    "The terms for using WhatsMe, the WhatsApp template message app by Maviimedia.",
+  alternates: { canonical: "/terms" },
+};
 
 export default function Page() {
   return (
@@ -30,7 +35,7 @@ export default function Page() {
         <h2 className="text-[20px] font-medium mt-9">7. Liability</h2>
         <p className="text-[15px] text-wasub leading-[1.65] mt-2.5">To the maximum extent permitted by law, WhatsMe is not liable for indirect or consequential losses arising from your use of the service, including messages sent through WhatsApp.</p>
         <h2 className="text-[20px] font-medium mt-9">8. Contact</h2>
-        <p className="text-[15px] text-wasub leading-[1.65] mt-2.5">If you have questions about these terms, contact us through the Support Centre inside the app.</p>
+        <p className="text-[15px] text-wasub leading-[1.65] mt-2.5">If you have questions about these terms, contact us at help@maviimedia.com.</p>
       </main>
       <Footer />
     </>

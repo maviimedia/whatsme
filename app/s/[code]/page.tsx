@@ -4,6 +4,11 @@ import Link from "next/link";
 
 export const instant = false;
 
+export const metadata = {
+  title: "Shared Files — WhatsMe",
+  robots: { index: false, follow: false },
+};
+
 function fmtSize(bytes: number) {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;

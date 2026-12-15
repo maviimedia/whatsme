@@ -2,7 +2,10 @@ import { Suspense } from "react";
 import { SignIn } from "@clerk/nextjs";
 import AuthShell from "@/components/AuthShell";
 
-export const metadata = { title: "WhatsMe — Sign In" };
+export const metadata = {
+  title: "WhatsMe — Sign In",
+  robots: { index: false, follow: false },
+};
 
 export default function SignInPage() {
   return (
