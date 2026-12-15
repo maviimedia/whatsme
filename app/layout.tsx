@@ -39,7 +39,12 @@ export const metadata: Metadata = {
     images: ["/assets/home-hero.png"],
   },
   robots: { index: true, follow: true },
-  icons: { icon: "/assets/logo.svg" },
+  icons: {
+  icon: [
+      { url: "/assets/logo.png", type: "image/png", sizes: "512x512" },
+      { url: "/assets/logo.svg", type: "image/svg+xml" },
+    ],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
