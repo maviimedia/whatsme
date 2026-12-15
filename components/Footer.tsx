@@ -24,7 +24,7 @@ export default function Footer() {
             <p className="text-[15px] font-medium">Support</p>
             <ul className="mt-3.5 flex flex-col gap-2.5 text-[14px] text-white/70">
               <li><a href="/#support" className="hover:text-white">Help &amp; FAQ</a></li>
-              <li><a href="/auth" className="hover:text-white">Raise a Ticket</a></li>
+              <li><a href="mailto:help@maviimedia.com" className="hover:text-white">Email Support</a></li>
               <li><a href="/app" className="hover:text-white">Support Centre</a></li>
             </ul>
           </div>

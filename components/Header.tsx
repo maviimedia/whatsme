@@ -46,7 +46,7 @@ export default function Header() {
         <div className="mt-auto px-5 py-5 border-t border-waline">
           <p className="text-[13px] font-medium text-wasub">Need help?</p>
           <a href="/#support" onClick={() => setOpen(false)} className="flex items-center gap-2 mt-2 text-[15px] font-medium text-branddark"><i className="ri-question-line text-[18px]"></i>Visit the Support Centre</a>
-          <a href="/auth" className="flex items-center gap-2 mt-2.5 text-[15px] font-medium text-branddark"><i className="ri-ticket-line text-[18px]"></i>Raise a Ticket</a>
+          <a href="mailto:help@maviimedia.com" className="flex items-center gap-2 mt-2.5 text-[15px] font-medium text-branddark"><i className="ri-mail-line text-[18px]"></i>Email Support</a>
           <div className="flex items-center gap-2 mt-4">
             <a href="#" aria-label="Instagram" className="w-9 h-9 rounded-full border border-waline flex items-center justify-center text-[16px] text-wasub"><i className="ri-instagram-fill"></i></a>
             <a href="#" aria-label="YouTube" className="w-9 h-9 rounded-full border border-waline flex items-center justify-center text-[16px] text-wasub"><i className="ri-youtube-fill"></i></a>

@@ -2,6 +2,34 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FaqItem from "@/components/FaqItem";
 
+const EXAMPLES = [
+  {
+    name: "Payment Reminder",
+    category: "Reminder",
+    body: "Namaste 🙏\nThis is a gentle reminder that a payment of *Rs. 4,500* for Invoice No. 1042 is still pending.\n\nPlease complete the payment by *tomorrow* so that your service continues without any break.\n\nIf you have already paid, please ignore this message. Thank you!",
+  },
+  {
+    name: "Weekend Offer",
+    category: "Offer",
+    body: "🎉 *Weekend Sale is LIVE!* 🎉\n\nGet *flat 20% OFF* on all products, only this Saturday and Sunday.\n\nUse code: *WEEKEND20*\n\nVisit our store or reply to this message to place your order. Offer valid till stock lasts — hurry! 🏃",
+  },
+  {
+    name: "Festive Greeting",
+    category: "Greeting",
+    body: "🪔 *Happy Diwali* 🪔\n\nWishing you and your family health, happiness and prosperity this Diwali.\n\nMay your home be filled with light and your year with success.\n\nWarm wishes,\n*Team Shree Collection*",
+  },
+];
+
+function renderExampleText(body: string) {
+  return body.split(/(\*[^*]+\*)/g).map((part, i) =>
+    part.startsWith("*") && part.endsWith("*") && part.length > 2 ? (
+      <strong key={i} className="font-semibold">{part.slice(1, -1)}</strong>
+    ) : (
+      <span key={i}>{part}</span>
+    )
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -53,14 +81,14 @@ export default function Home() {
               <span className="w-12 h-12 rounded-[14px] bg-brandtint flex items-center justify-center text-[23px] text-branddark shrink-0"><i className="ri-emotion-line"></i></span>
               <div className="min-w-0">
                 <h3 className="text-[18px] font-medium">Formatting &amp; Emojis</h3>
-                <p className="text-[15px] text-wasub leading-[1.55] mt-1">Bold, italic, strikethrough, mono, variables and emojis, exactly the way WhatsApp renders them.</p>
+                <p className="text-[15px] text-wasub leading-[1.55] mt-1">Bold, italic, strikethrough, mono and emojis, exactly the way WhatsApp renders them.</p>
               </div>
             </div>
             <div className="flex gap-4 py-6 border-t border-waline">
               <span className="w-12 h-12 rounded-[14px] bg-brandtint flex items-center justify-center text-[23px] text-branddark shrink-0"><i className="ri-share-circle-line"></i></span>
               <div className="min-w-0">
                 <h3 className="text-[18px] font-medium">One-Click Share</h3>
-                <p className="text-[15px] text-wasub leading-[1.55] mt-1">Pick a contact and WhatsMe opens WhatsApp with the message and files ready to send.</p>
+                <p className="text-[15px] text-wasub leading-[1.55] mt-1">One tap shares your message to WhatsApp, with a download link for the files inside it.</p>
               </div>
             </div>
           </div>
@@ -74,7 +102,7 @@ export default function Home() {
             <div className="bg-white rounded-[24px] border border-black/5 p-6">
               <span className="w-[52px] h-[52px] rounded-full bg-wadeep text-white flex items-center justify-center text-[24px]"><i className="ri-pencil-line"></i></span>
               <h3 className="text-[19px] font-medium mt-5">Create a template</h3>
-              <p className="text-[15px] text-wasub leading-[1.55] mt-1.5">Write your message once, with formatting, emojis and variables like name or amount.</p>
+              <p className="text-[15px] text-wasub leading-[1.55] mt-1.5">Write your message once, with formatting and emojis.</p>
             </div>
             <div className="bg-white rounded-[24px] border border-black/5 p-6">
               <span className="w-[52px] h-[52px] rounded-full bg-wadeep text-white flex items-center justify-center text-[24px]"><i className="ri-attachment-2"></i></span>
@@ -84,7 +112,7 @@ export default function Home() {
             <div className="bg-white rounded-[24px] border border-black/5 p-6">
               <span className="w-[52px] h-[52px] rounded-full bg-wadeep text-white flex items-center justify-center text-[24px]"><i className="ri-share-line"></i></span>
               <h3 className="text-[19px] font-medium mt-5">Share on WhatsApp</h3>
-              <p className="text-[15px] text-wasub leading-[1.55] mt-1.5">Choose a contact and send. The message and files go together, every time.</p>
+              <p className="text-[15px] text-wasub leading-[1.55] mt-1.5">Share the message, then the files. Same message, same files, every time.</p>
             </div>
           </div>
           <h3 className="text-[20px] font-medium mt-12">Who is it for</h3>
@@ -105,6 +133,30 @@ export default function Home() {
         </div>
       </section>
 
+            <section id="examples" className="bg-white">
+        <div className="max-w-[1160px] mx-auto px-5 py-14 lg:py-[72px]">
+          <h2 className="text-[30px] lg:text-[40px] leading-[1.15] font-medium">Try an example template</h2>
+          <p className="text-[16px] text-wasub leading-[1.55] mt-3 max-w-[560px]">These templates come ready inside WhatsMe. Tap share and send one on WhatsApp right now — no account needed.</p>
+          <div className="grid md:grid-cols-3 gap-4 mt-9">
+            {EXAMPLES.map((ex) => (
+              <div key={ex.name} className="border border-waline rounded-[24px] p-5 flex flex-col">
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-[18px] font-medium">{ex.name}</h3>
+                  <span className="text-[12px] font-medium px-2.5 py-1 rounded-full bg-brandtint text-branddark shrink-0">{ex.category}</span>
+                </div>
+                <div className="bg-wachtabg rounded-[16px] p-3.5 mt-4 flex-1">
+                  <div className="bg-wabubble rounded-[10px] rounded-tr-none shadow-sm px-3 py-2.5 max-w-[92%] ml-auto">
+                    <p className="text-[14px] leading-[1.5] whitespace-pre-wrap">{renderExampleText(ex.body)}</p>
+                    <p className="text-[11px] text-wasub text-right mt-1">10:24 AM <i className="ri-check-double-line text-[14px] text-watick align-[-2px]"></i></p>
+                  </div>
+                </div>
+                <a href={`https://wa.me/?text=${encodeURIComponent(ex.body)}`} target="_blank" rel="noreferrer" className="mt-4 h-11 rounded-full bg-brand text-waink text-[15px] font-medium flex items-center justify-center gap-2 hover:bg-brandhover"><i className="ri-whatsapp-line text-[19px]"></i>Share on WhatsApp</a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="pricing" className="bg-herobg">
         <div className="max-w-[1160px] mx-auto px-5 py-14 lg:py-[72px]">
           <h2 className="text-[30px] lg:text-[40px] leading-[1.15] font-medium">Simple pricing</h2>
@@ -118,7 +170,7 @@ export default function Home() {
             <div className="flex flex-col justify-center gap-2">
               <p className="flex items-center gap-2.5 text-[15px]"><i className="ri-check-line text-[19px] text-branddark"></i>Unlimited templates</p>
               <p className="flex items-center gap-2.5 text-[15px]"><i className="ri-check-line text-[19px] text-branddark"></i>Any file attachments</p>
-              <p className="flex items-center gap-2.5 text-[15px]"><i className="ri-check-line text-[19px] text-branddark"></i>Formatting, emojis and variables</p>
+              <p className="flex items-center gap-2.5 text-[15px]"><i className="ri-check-line text-[19px] text-branddark"></i>Formatting and emojis</p>
               <p className="flex items-center gap-2.5 text-[15px]"><i className="ri-check-line text-[19px] text-branddark"></i>One-click WhatsApp share</p>
               <p className="flex items-center gap-2.5 text-[15px]"><i className="ri-check-line text-[19px] text-branddark"></i>Support Centre access</p>
             </div>
@@ -130,15 +182,15 @@ export default function Home() {
         <div className="max-w-[1160px] mx-auto px-5 py-14 lg:py-[72px] grid lg:grid-cols-[1fr_1.25fr] gap-10">
           <div>
             <h2 className="text-[30px] lg:text-[40px] leading-[1.15] font-medium">Need help?</h2>
-            <p className="text-[16px] text-wasub leading-[1.55] mt-3 max-w-[400px]">Most questions are answered on the right. If you are still stuck, raise a ticket and our team will reply.</p>
+            <p className="text-[16px] text-wasub leading-[1.55] mt-3 max-w-[400px]">Most questions are answered on the right. If you are still stuck, write to us and we will help you out.</p>
             <div className="border border-waline rounded-[24px] p-6 mt-7 max-w-[420px]">
-              <p className="text-[18px] font-medium">Raise a ticket</p>
-              <p className="text-[15px] text-wasub leading-[1.55] mt-1.5">Tell us what went wrong and our team will reply within 24 hours. Tickets live inside the app, in the Support Centre.</p>
-              <a href="/auth" className="inline-flex h-11 px-6 rounded-full bg-white border border-waink/70 text-[15px] font-medium items-center hover:bg-wapanel mt-4">Raise a Ticket</a>
+              <p className="text-[18px] font-medium">Email support</p>
+              <p className="text-[15px] text-wasub leading-[1.55] mt-1.5">Write to us at help@maviimedia.com and we will get back to you.</p>
+              <a href="mailto:help@maviimedia.com" className="inline-flex h-11 px-6 rounded-full bg-white border border-waink/70 text-[15px] font-medium items-center hover:bg-wapanel mt-4">Email Support</a>
             </div>
           </div>
           <div>
-            <FaqItem question="How do I share a template on WhatsApp?" answer="Open any template and tap Share. Pick a contact and WhatsMe opens WhatsApp with the message and files ready to send." />
+            <FaqItem question="How do I share a template on WhatsApp?" answer="Open any template and tap Share. First share the message — if the template has files, a download link for them is added to the message automatically. After that, you can also share the files themselves as a second step. You pick the contact inside WhatsApp." />
             <FaqItem question="Which file types can I attach?" answer="Any file type: PDF, Word, Excel, CSV, images, video, ZIP and more. Files are shared together with the message." />
             <FaqItem question="Is WhatsMe really free?" answer="Yes. Every feature is free while WhatsMe is in beta. Paid plans will arrive later with new features, and we will tell you in advance." />
             <FaqItem question="Do I need to install anything?" answer="No. WhatsMe runs in your browser on any device. Just create a free account and start creating templates." />
